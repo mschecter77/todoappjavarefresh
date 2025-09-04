@@ -20,17 +20,17 @@ public class TodoApp extends JFrame {
         // Panel for input
         JPanel inputPanel = new JPanel();
         inputPanel.setLayout(new BorderLayout());
-
+        JPanel buttonPanel = new JPanel();
         taskField = new JTextField();
         addButton = new JButton("Add Task");
         deleteButton = new JButton("Delete Task");
         updateButton = new JButton("Update Task");
 
 
-        inputPanel.add(taskField, BorderLayout.CENTER);
-        inputPanel.add(addButton, BorderLayout.EAST);
-        inputPanel.add(deleteButton, BorderLayout.SOUTH);
-        inputPanel.add(updateButton, BorderLayout.WEST);
+        inputPanel.add(taskField);
+        buttonPanel.add(addButton);
+        buttonPanel.add(deleteButton );
+        buttonPanel.add(updateButton);
 
 
         // Task list
@@ -41,6 +41,7 @@ public class TodoApp extends JFrame {
         // Add everything to frame
         add(inputPanel, BorderLayout.NORTH);
         add(scrollPane, BorderLayout.CENTER);
+        add(buttonPanel,BorderLayout.SOUTH);
 
         // Event: Add task on button click
         addButton.addActionListener(new ActionListener() {
@@ -52,7 +53,28 @@ public class TodoApp extends JFrame {
                 }
             }
         });
+        // Event: remove task on button click
+        deleteButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                int selTask = taskList.getSelectedIndex();
+                if (selTask > -1) {
+                    taskListModel.remove(selTask);
+                    taskList.setSelectedIndex(selTask -1);
+                }
+            }
+        });
 
+    // Event: update task on button click
+        updateButton.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+            int selTask = taskList.getSelectedIndex();
+            if (selTask > -1) {
+                String task = taskField.getText().trim();
+                taskListModel.setElementAt(task,selTask);
+                taskList.setSelectedIndex(selTask);
+            }
+        }
+    });
         // Event: Add task on Enter key
         taskField.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
